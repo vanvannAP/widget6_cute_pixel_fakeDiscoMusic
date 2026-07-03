@@ -1,0 +1,144 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: transparent;
+  font-family: 'Jersey 10', sans-serif;
+}
+
+#widget {
+  position: relative;
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto;
+  container-type: inline-size;
+  aspect-ratio: 4 / 3;
+}
+
+#marco {
+  width: 100%;
+  height: auto;
+  display: block;
+  pointer-events: none;
+}
+
+#contenido {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 5% 10%;   /* antes 8%, ahora más arriba */
+  gap: 1.5cqw;
+  pointer-events: none;
+  padding-bottom: 18%; /* antes 21%, sube los botones */
+}
+
+/* Pantalla (fondo oscuro tipo LCD) */
+#pantalla {
+  width: 40%;
+  background: rgba(40, 35, 45, 0.85);
+  backdrop-filter: blur(4px);
+  border-radius: 12px;
+  padding: 1.5cqw 2cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5cqw;
+  box-shadow: inset 0 0 15px rgba(0,0,0,0.3);
+  border: 2px solid #B0A8B0;
+  pointer-events: none;
+}
+
+#hora {
+  font-family: 'Jersey 10', sans-serif;
+  font-size: 4cqw;
+  color: #D4F1F9;
+  text-shadow: 0 0 10px rgba(212, 241, 249, 0.4);
+  letter-spacing: 0.1em;
+}
+
+#cancion {
+  font-family: 'Jersey 10', sans-serif;
+  font-size: 3.2cqw;
+  color: #F5E6D3;
+  text-shadow: 0 0 8px rgba(245, 230, 211, 0.3);
+  text-align: center;
+  min-height: 4cqw;
+  word-wrap: break-word;
+}
+
+/* Barra de progreso */
+#barra-progreso {
+  width: 100%;
+  height: 1.2cqw;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 0.3cqw;
+}
+
+#progreso {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #FFB7C5, #D4F1F9);
+  border-radius: 20px;
+  transition: width 0.1s linear;
+}
+
+/* Controles */
+#controles-mp3 {
+  display: flex;
+  gap: 2cqw;
+  pointer-events: auto;
+  margin-top: 0.5cqw;
+}
+
+#controles-mp3 button {
+  font-family: 'Jersey 10', sans-serif;
+  font-size: 3.5cqw;
+  background: rgba(255, 248, 240, 0.7);
+  backdrop-filter: blur(4px);
+  border: 2px solid #C9A88C;
+  border-radius: 40px;
+  padding: 0.3cqw 1.2cqw;
+  color: #5D4037;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 3px 0 #C9A88C;
+  line-height: 1;
+}
+
+#controles-mp3 button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 #C9A88C;
+}
+
+#controles-mp3 button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #C9A88C;
+}
+
+#controles-mp3 button:disabled {
+  opacity: 0.5;
+  transform: none;
+  box-shadow: 0 3px 0 #C9A88C;
+  cursor: default;
+}
+
+@container (max-width: 450px) {
+  #hora { font-size: 3.5cqw; }
+  #cancion { font-size: 2.8cqw; }
+  #controles-mp3 button { font-size: 3cqw; padding: 0.2cqw 1cqw; }
+}
